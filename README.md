@@ -12,7 +12,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/pozapas/awesome-system-one-models.svg?style=social&label=Star)](https://github.com/pozapas/awesome-system-one-models)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-October%202026-blue.svg?style=flat-square)](https://github.com/pozapas/awesome-system-one-models/commits/main)
-[![Resources](https://img.shields.io/badge/Resources-1253-orange.svg?style=flat-square)](#-at-a-glance)
+[![Resources](https://img.shields.io/badge/Resources-1255-orange.svg?style=flat-square)](#-at-a-glance)
 [![Version](https://img.shields.io/badge/version-v1.2%20%C2%B7%20cutoff%202026--10--28-6c3483.svg?style=flat-square)](#-cutoff-and-versioning)
 
 </div>
@@ -31,7 +31,7 @@ Maintained alongside &nbsp;<strong><a href="https://pozapas.github.io/system-one
 
 ### 🎯 *"A decision model is a new contract, not a new kind of intelligence."*
 
-**214 registry-verified papers · 248 graded studies · 389 models · 247 datasets · 128 tools**  
+**214 registry-verified papers · 248 graded studies · 391 models · 247 datasets · 128 tools**  
 *Organized by the survey's own structure: genealogy, anatomy, census, evidence, failures, patterns and reporting*
 
 [🧩 Concept](#-what-is-a-system-one-model) • [🌳 Genealogy](#-genealogy) • [🤖 Models](#-models) • [🔬 Evidence](#-evidence) • [🧨 Failure atlas](#-failure-atlas) • [🧱 Patterns](#-design-patterns) • [🤝 Contribute](CONTRIBUTING.md) • [📝 Cite](#-how-to-cite)
@@ -98,8 +98,8 @@ graph TD
 <summary>📊 <strong>Repository statistics</strong> (click to expand)</summary>
 
 - **📄 Registry-verified papers**: 214, of which 166 sit in the five genealogy streams S1 36, S2 26, S3 51, S4 40, S5 13
-- **☁️ Hosted and provider-released decision models**: 6 (Jev 1.13, TypeSafe AI; Jev 1.14, TypeSafe; Microsoft-Decision-1, Microsoft; Trio-Spark, MachineFi; Clef and Clef-Flash, Cloudflare; pplx-decider v1.1 (27B), Perplexity)
-- **🔓 Open original implementations on Hugging Face (T1)**: 380 checkpoints, 101 in 67 recipe families at the first cutoff and 278 in 149 families added by v1.2; first releases 2026-09-16 to 2026-10-28; the first census found 15 backbone families; 1 more was added from contributions after the cutoff
+- **☁️ Hosted and provider-released decision models**: 7 (Jev 1.13, TypeSafe AI; Jev 1.14, TypeSafe; Microsoft-Decision-1, Microsoft; Trio-Spark, MachineFi; Clef and Clef-Flash, Cloudflare; pplx-decider v1.1 (27B), Perplexity; Inola Decider, Inola)
+- **🔓 Open original implementations on Hugging Face (T1)**: 381 checkpoints, 101 in 67 recipe families at the first cutoff and 278 in 149 families added by v1.2; first releases 2026-09-16 to 2026-10-28; the first census found 15 backbone families; 2 more were added from contributions after the cutoff
 - **🧩 Decision heads (T1)**: fixed slots 30, option markers 135, label logits 171, pair scoring 36, constrained decoding 0, undisclosed 7
 - **🧬 Derivatives (T2)**: 1,370 (format conversions 591, quantizations 110, language fine-tunes 32, domain fine-tunes 345, merges 28, other 264)
 - **📚 Datasets**: 246 typed-decision datasets on Hugging Face, 9 with a full card
@@ -438,6 +438,7 @@ The decision contract is best read as a convergence of five older research lines
 | [Trio-Spark](https://huggingface.co/MachineFi/Trio-Spark) · [API](https://github.com/machinefi/trio-spark/blob/main/docs/api.md) | MachineFi | 2026-09-30 | Choice questions only, with 2 to 8 choices; returns the selected choice, a probability for each choice and a confidence equal to the probability of the selected choice, with a decide, review or abstain disposition; v1.3 of 2026-10-15 is the current release and adds visual input | 1,024 expanded input tokens including task, state, choices and any visual input; 65,536-byte request body in the v1.0 text API; at most 16 questions per request; recommended model ID trio-spark-v1.3 (older aliases route to the current model and do not pin historical weights); 0.042 USD per million billed input tokens, output free; 100 free decisions for a new account | Vendor-reported only: expected calibration error 0.019 on its own 2,977-decision text panel (10 bins); the vendor states that calibration on this panel does not guarantee calibrated confidence in a different application, and that its accuracy table is developer-run and not independently certified | Submitted by the publisher (issue #2). The model card is for a commercial API; weights and training code are not distributed. The former v1.0 card is merged into the current card, and Trio-Spark-DI is a separate research checkpoint, not the hosted model |
 | [Clef and Clef-Flash](https://huggingface.co/Cloudflare/clef-flash) · [API](https://blog.cloudflare.com/clef-decision-models) | Cloudflare | 2026-10-01 | Noul, Choice and Score (types noul, choice and score) over text, JSON, images and video frames; Clef-Flash is a 9B multimodal model, and its card says the API is fully compatible with Jev and SystemOne | the launch post states a 64k context window for Clef, against 32k for Jev; the Clef-Flash code defaults to 16,384 tokens; hosted on Workers AI; no price found on the launch post | Vendor: trained with label-smoothed cross-entropy plus a Brier loss to refine calibration; the Clef-Flash card has no calibration claim and reports a vendor internal accuracy run of Decision Index 0.2.1. Leaderboard results, not graded studies: edgeevals.ai v0.2 clinical-decision accuracy 74.8 (Clef 27B, rank 8=) and 66.7 (Clef-Flash, rank 20=); Decision Index 0.4.1 Full score 54.9 (clef) and 44.4 (clef-flash) | Open weights under Apache-2.0 on Hugging Face, with Clef-Flash post-trained from Qwen3.5-9B (card created 2026-09-30), and hosted on Workers AI |
 | [pplx-decider v1.1 (27B)](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Perplexity | 2026-10-05 | Choice in the card's usage example, and Choice and Noul decisions in the training pipeline of v1; images are supported | 8,192 tokens for the text and all images of a decision; about 49 GiB of weights; no hosted API in the sources; no price (open weights) | Vendor: the supplied predict applies a saved calibration temperature. The card's accuracy claim, a Decision Index score rising from 56.4 to 61.56, is on an older edition and is not a calibration result. Both leaderboards list v1.2 rather than v1.1: Decision Index 0.4.1 Full score 68.0 and edgeevals.ai v0.2 clinical-decision accuracy 83.8 (rank 3) | Open weights under Apache-2.0, base model Qwen/Qwen3.8-27B; the card calls the repository private, while the Hugging Face API showed it public and ungated on 2026-10-28 |
+| [Inola Decider](https://inola.ai/docs/models/decider/) · [API](https://inola.ai/docs/quickstart/) | Inola | 2026-12-03 | A text state plus typed questions (noul, choice and score); returns a probability for each answer in a single forward pass, without text generation, and can report that the answer is absent from the input text | API model ID decider-mini, version 1.4.0 (preview); context window 33,792 tokens; output schema decision.v1; 0.015 EUR per million input tokens, output free; batch requests at 50%; free plan of about 25,000 documents per month without a card | No published measurement for the hosted model. The card of the open-weight sibling Inola Decider Open reports accuracy, NLL and ECE on JevBench, BoolQ, ARC-Challenge, HelpSteer and the publisher's own decision-questions set | Submitted by the publisher. API only; weights are not distributed. Open-weight sibling: inola-ai/Inola-Decider-Open (3.76B, Apache-2.0). Vendor pages accessed 2026-12-11 |
 
 The official SDKs are [system-one-adapter-python](https://github.com/typesafe-ai/system-one-adapter-python), [typesafe-sdk-js](https://github.com/typesafe-ai/typesafe-sdk-js) and [typesafe-sdk-python](https://github.com/typesafe-ai/typesafe-sdk-python).
 
@@ -491,9 +492,9 @@ Open label-conditioned heads on public backbones reproduced the typed contract w
 </details>
 
 <details>
-<summary>🧾 <strong>Full census of open original implementations</strong> (380 Hugging Face checkpoints, tier T1)</summary>
+<summary>🧾 <strong>Full census of open original implementations</strong> (381 Hugging Face checkpoints, tier T1)</summary>
 
-Each checkpoint is coded by decision head from its own card or code; 7 cards do not say how the distribution is read and are marked undisclosed. The first census (101 checkpoints) runs to 24 September 2026, and version 1.2 adds 278 more up to 28 October 2026; 1 more was added from contributions after the cutoff.
+Each checkpoint is coded by decision head from its own card or code; 7 cards do not say how the distribution is read and are marked undisclosed. The first census (101 checkpoints) runs to 24 September 2026, and version 1.2 adds 278 more up to 28 October 2026; 2 more were added from contributions after the cutoff.
 
 | Checkpoint | Created | Base model | Params | License | Head |
 | --- | --- | --- | --- | --- | --- |
@@ -877,6 +878,7 @@ Each checkpoint is coded by decision head from its own card or code; 7 cards do 
 | [chaoliangUNSW/Jev-Style-2B-Decision-v4](https://huggingface.co/chaoliangUNSW/Jev-Style-2B-Decision-v4) | 2026-10-27 | Qwen/Qwen3.5-2B | n/a | apache-2.0 | <img src="https://img.shields.io/badge/head-Label%20logits-17a589.svg?style=flat-square" alt="Label logits"/> |
 | [Maincode/Matilda-Decision-v1-Edge](https://huggingface.co/Maincode/Matilda-Decision-v1-Edge) | 2026-10-27 | Qwen/Qwen3.5-0.8B | n/a | apache-2.0 | <img src="https://img.shields.io/badge/head-Fixed%20slots-8e44ad.svg?style=flat-square" alt="Fixed slots"/> |
 | [Sagicc/nanoGentzen-Jev-v3](https://huggingface.co/Sagicc/nanoGentzen-Jev-v3) | 2026-10-28 | not stated | n/a | mit | <img src="https://img.shields.io/badge/head-Pair%20scoring-d68910.svg?style=flat-square" alt="Pair scoring"/> |
+| [inola-ai/Inola-Decider-Open](https://huggingface.co/inola-ai/Inola-Decider-Open) | 2026-11-12 | Qwen/Qwen3.5-4B | 3.76B | apache-2.0 | · |
 
 </details>
 
@@ -1905,7 +1907,7 @@ To cite the list itself, use [CITATION.cff](CITATION.cff) or:
 
 This is **v1.2**. It reflects the survey's literature and ecosystem cutoff of **28 October 2026**, and the list is updated after it. Later additions are released as minor versions with their own cutoff date. Values are never edited in place; a correction adds a row that supersedes the old one, and model entries record the revision they describe.
 
-**v1.2** (cutoff 28 October 2026) adds the version 1.2 census, which brings the open original implementations to 379 and codes each by decision head, and it extends the evidence table to 248 graded studies. It rebuilds the failure atlas with 142 sourced marks and lists Jev 1.14; Microsoft-Decision-1; Trio-Spark; Clef and Clef-Flash; and pplx-decider v1.1 (27B) among the models released after the first cutoff. **v1.0** (cutoff 24 September 2026) is the survey's first cutoff, with 101 original implementations in its census.
+**v1.2** (cutoff 28 October 2026) adds the version 1.2 census, which brings the open original implementations to 379 and codes each by decision head, and it extends the evidence table to 248 graded studies. It rebuilds the failure atlas with 142 sourced marks and lists Jev 1.14; Microsoft-Decision-1; Trio-Spark; Clef and Clef-Flash; pplx-decider v1.1 (27B); and Inola Decider among the models released after the first cutoff. **v1.0** (cutoff 24 September 2026) is the survey's first cutoff, with 101 original implementations in its census.
 
 ## 📜 License
 
